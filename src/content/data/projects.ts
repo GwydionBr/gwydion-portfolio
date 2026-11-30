@@ -24,11 +24,8 @@ export const projects: ProjectSource[] = [
       en: 'Sole developer: design, build, operations',
       de: 'Alleinentwickler: Design, Entwicklung, Betrieb',
     },
-    status: { label: { en: 'Open-source rebuild', de: 'Open-Source-Neubau' }, live: false },
-    links: {
-      live: 'https://self-engine.com',
-      source: 'https://github.com/Self-Engine/self-engine',
-    },
+    status: { label: { en: 'Live', de: 'Live' }, live: true },
+    links: { live: 'https://self-engine.com' },
     stack: [
       'TypeScript',
       'TanStack Start',
@@ -40,14 +37,14 @@ export const projects: ProjectSource[] = [
       'Postgres',
       'Clerk',
     ],
-    // Checked against the Self-Engine repo on 2026-11-07; maintained by hand.
+    // Checked against the (private) Self-Engine repo on 2026-11-30; maintained by hand.
     stats: [
       {
         value: 2200,
         precision: 'at-least',
         label: { en: 'commits', de: 'Commits' },
       },
-      { value: 88, label: { en: 'releases', de: 'Releases' } },
+      { value: 90, label: { en: 'releases', de: 'Releases' } },
     ],
     featured: true,
     order: 1,

@@ -112,7 +112,7 @@ export interface ProjectSource {
 
 /** Where a Project stands now. */
 export interface ProjectStatus {
-  /** In a few words ("Live", "Two websites live, two in progress", "Open-source rebuild"). */
+  /** In a few words ("Live", "Two websites live, two in progress", "Early beta"). */
   label: Localized<string>
   /** Whether the label says it is live, in use; its page then marks it in the live colour. */
   live: boolean
