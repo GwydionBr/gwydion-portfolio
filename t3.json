@@ -1,0 +1,63 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "scripts": [
+    {
+      "name": "Dev starten",
+      "command": "bun run dev",
+      "icon": "play",
+      "stopOnSettle": true,
+      "previewUrl": "http://localhost:3001"
+    },
+    {
+      "name": "Check (Lint, Format, i18n)",
+      "command": "bun run check",
+      "icon": "lint"
+    },
+    {
+      "name": "Check + Autofix",
+      "command": "bun run check:fix",
+      "icon": "lint"
+    },
+    {
+      "name": "Typecheck",
+      "command": "bun run typecheck",
+      "icon": "lint"
+    },
+    {
+      "name": "Check + Typecheck (Abschluss-Gate)",
+      "command": "bun run check && bun run typecheck",
+      "icon": "test"
+    },
+    {
+      "name": "Tests",
+      "command": "bun run test",
+      "icon": "test"
+    },
+    {
+      "name": "Build",
+      "command": "bun run build",
+      "icon": "build"
+    },
+    {
+      "name": "Übersetzungen extrahieren",
+      "command": "bun run i18n:extract",
+      "icon": "configure"
+    },
+    {
+      "name": "CV-PDFs + Share-Bild bauen",
+      "command": "bun run cv:build && bun run og:build",
+      "icon": "build"
+    },
+    {
+      "name": "Self-Engine-Screenshots syncen",
+      "command": "bun run screenshots:sync",
+      "icon": "configure"
+    },
+    {
+      "name": "Worktree einrichten",
+      "command": "bun install",
+      "icon": "configure",
+      "runOnWorktreeCreate": true
+    }
+  ]
+}
