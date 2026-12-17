@@ -77,6 +77,11 @@ export interface Content {
    * texts in `language` and their image in each theme; none for most Projects.
    */
   getScreenshots(slug: string, language: Language): Screenshot[]
+  /**
+   * The origins of the screenshots hosted elsewhere (Self-Engine's), for the
+   * Content Security Policy; the site's own files are not listed.
+   */
+  getImageOrigins(): string[]
   /** Every Career entry in `language`, newest first. */
   getCareerEntries(language: Language): CareerEntry[]
   /**
@@ -139,6 +144,14 @@ export function createContent(source: ContentSource): Content {
       return { ...projectIn(project, language), story: source.stories[slug]?.[language], cover }
     },
     getScreenshots: screenshotsOf,
+    getImageOrigins: () => {
+      const urls = Object.values(source.screenshots).flatMap((set) =>
+        Object.values(set?.urls ?? {}),
+      )
+      // The site's own files have relative URLs, which do not parse on their own.
+      const origins = urls.flatMap((url) => (url && URL.canParse(url) ? [new URL(url).origin] : []))
+      return [...new Set(origins)].sort()
+    },
     getCareerEntries: (language) => inLanguage(careerEntries, language),
     getCv: (language) => {
       const file = cvIn(language)

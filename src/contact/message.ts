@@ -3,6 +3,10 @@ import { msg } from '@lingui/core/macro'
 import { BASE_LANGUAGE, LANGUAGES, type Language } from '#/i18n/language'
 import { i18nFor } from '#/i18n/runtime'
 
+// Zod probes whether it may compile validators with `new Function`, which the
+// Content Security Policy forbids (src/security); validating without it is fast enough here.
+z.config({ jitless: true })
+
 /**
  * A contact message: what a Recruiter or Client sends through the Contact
  * view. The same validation runs in the browser (field messages before

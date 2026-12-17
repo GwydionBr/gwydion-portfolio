@@ -20,6 +20,7 @@
         "@tanstack/router-plugin": "^1.170.1",
         "embla-carousel": "8.6.0",
         "embla-carousel-react": "8.6.0",
+        "get-nonce": "1.0.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
         "resend": "^6.48.0",

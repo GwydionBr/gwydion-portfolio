@@ -1,4 +1,5 @@
 import { createRouter, type RouterHistory } from '@tanstack/react-router'
+import { getGlobalStartContext } from '@tanstack/react-start'
 import { siteContent, type Content } from './content'
 import { routeTree } from './routeTree.gen'
 import { pageTransition } from './shell/pageTransition'
@@ -17,16 +18,21 @@ export function createAppRouter({
   history,
   content = siteContent,
   isServer,
+  nonce,
 }: {
   history?: RouterHistory
   content?: Content
   /** Load as the server does per request (tests of redirects and response headers). */
   isServer?: boolean
+  /** The response's Content Security Policy nonce, for the scripts and styles the server renders (src/start.ts). */
+  nonce?: string
 } = {}) {
   const router = createRouter({
     routeTree,
     history,
     isServer,
+    // In the browser the router reads the nonce back from the page (its `csp-nonce` meta tag).
+    ssr: { nonce },
     context: { content } satisfies RouterContext,
     scrollRestoration: true,
     defaultPreload: 'intent',
@@ -44,7 +50,7 @@ export function createAppRouter({
 
 /** Called by TanStack Start once per server request and once in the browser. */
 export function getRouter() {
-  return createAppRouter()
+  return createAppRouter({ nonce: getGlobalStartContext()?.nonce })
 }
 
 declare module '@tanstack/react-router' {
