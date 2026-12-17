@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test'
+import { fixtureSource } from '#/test/contentFixtures'
+import { createContent } from '.'
 import { localScreenshotSet, pickScreenshotUrls, screenshotsIn } from './screenshots'
 
 const closeUp = {
@@ -67,5 +69,21 @@ describe('Screenshots kept in this repo', () => {
     expect(english!.images).toEqual(german!.images)
     expect(english!.images.dark!.src).toBe('/screenshots/fixture-portal/timer-de-dark.webp')
     expect([english!.alt, german!.alt]).toEqual(['A timer', 'Ein Timer'])
+  })
+})
+
+describe('Where the screenshots are hosted', () => {
+  it('lists each origin outside the site once, and not the files kept in this repo', () => {
+    const source = fixtureSource()
+    const content = createContent({
+      ...source,
+      screenshots: {
+        ...source.screenshots,
+        'self-engine': { shots: [closeUp], language: 'en', urls: everyFile },
+        'fixture-portal': localScreenshotSet('/screenshots/fixture-portal', 'de', [closeUp]),
+      },
+    })
+
+    expect(content.getImageOrigins()).toEqual(['https://blob'])
   })
 })

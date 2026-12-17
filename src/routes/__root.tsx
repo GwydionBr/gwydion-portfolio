@@ -10,6 +10,7 @@ import { MantineProvider } from '@mantine/core'
 import { umamiScript } from '#/analytics/umami'
 import { SiteLanguageProvider, useSiteLanguage } from '#/i18n/react'
 import { PrePaintScript } from '#/components/PrePaintScript'
+import { useCspNonce, useShareCspNonce } from '#/security/useCspNonce'
 import { AppShell } from '#/shell/AppShell'
 import { NotFoundView } from '#/shell/NotFoundView'
 import { paneWidthPrePaintScript, SECONDARY_NAVBAR_WIDTH, SIDEBAR_WIDTH } from '#/shell/paneWidth'
@@ -58,6 +59,8 @@ const SHELL_PRE_PAINT_SCRIPT = `${paneWidthPrePaintScript([SIDEBAR_WIDTH, SECOND
 
 function RootDocument({ children }: { children: ReactNode }) {
   const language = useSiteLanguage()
+  const nonce = useCspNonce()
+  useShareCspNonce(nonce)
   return (
     // The pre-paint scripts set the theme and the sidebars' layout on `<html>` before React hydrates.
     <html lang={language} suppressHydrationWarning>
@@ -71,6 +74,8 @@ function RootDocument({ children }: { children: ReactNode }) {
           theme={siteTheme}
           cssVariablesResolver={siteCssVariables}
           colorSchemeManager={colorSchemeManager}
+          // Mantine's own style elements carry the Content Security Policy nonce (src/start.ts).
+          getStyleNonce={() => nonce ?? ''}
           defaultColorScheme="auto"
         >
           <SiteLanguageProvider>{children}</SiteLanguageProvider>

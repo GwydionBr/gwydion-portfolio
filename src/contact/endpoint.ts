@@ -54,13 +54,14 @@ function createRateLimiter() {
   }
 }
 
+/**
+ * The sender's IP address, as Vercel's edge sets it in `x-real-ip` (what
+ * `ipAddress()` from `@vercel/functions` reads). Vercel overwrites that header,
+ * so a client cannot pick its own key; headers a client can send itself
+ * (`cf-connecting-ip`, the first `x-forwarded-for` entry) never count.
+ */
 function senderOf(request: Request) {
-  return (
-    request.headers.get('cf-connecting-ip') ??
-    request.headers.get('x-real-ip') ??
-    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-    'unknown'
-  )
+  return request.headers.get('x-real-ip') ?? 'unknown'
 }
 
 async function readJson(request: Request): Promise<unknown> {
