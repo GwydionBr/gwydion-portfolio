@@ -106,11 +106,23 @@ describe('The contact endpoint', () => {
   it('limits one sender to five messages in ten minutes', async () => {
     const mailer = fakeMailer()
     const endpoint = createContactEndpoint({ mailer })
-    const from = { 'x-forwarded-for': '203.0.113.7, 10.0.0.1' }
+    const from = { 'x-real-ip': '203.0.113.7' }
 
     for (let i = 0; i < 5; i++) expect((await endpoint(post(VALID, from))).status).toBe(200)
     expect((await endpoint(post(VALID, from))).status).toBe(429)
-    expect((await endpoint(post(VALID, { 'x-forwarded-for': '203.0.113.8' }))).status).toBe(200)
+    expect((await endpoint(post(VALID, { 'x-real-ip': '203.0.113.8' }))).status).toBe(200)
     expect(mailer.sent).toHaveLength(6)
+  })
+
+  it('keys the limit on the address Vercel sets, not on headers the sender can choose', async () => {
+    const endpoint = createContactEndpoint({ mailer: fakeMailer() })
+    const spoofed = (i: number) => ({
+      'x-real-ip': '203.0.113.7',
+      'cf-connecting-ip': `198.51.100.${i}`,
+      'x-forwarded-for': `198.51.100.${i}`,
+    })
+
+    for (let i = 0; i < 5; i++) expect((await endpoint(post(VALID, spoofed(i)))).status).toBe(200)
+    expect((await endpoint(post(VALID, spoofed(5)))).status).toBe(429)
   })
 })
