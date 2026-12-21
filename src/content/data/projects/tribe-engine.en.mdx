@@ -1,0 +1,63 @@
+{/* DRAFT by Claude from the Tribe-Engine repo (December 2026). Gwydion reviews it. As on the landing page, the studio is not named here. Numbers checked against the repo on 2026-12-21. */}
+
+## The idea
+
+Building the <ProjectLink slug="tattoo-booking-portal">booking portal</ProjectLink> of a tattoo studio showed me how scattered an artist's work is. Requests sit in the portal, contact with the client runs through e-mail and Instagram, and appointments, deposits and seats are kept somewhere else. No system follows a request through to the last session.
+
+Tribe-Engine is meant to be that system, for tattoo studios first. I am building it together with that studio as its pilot. Once it does more than the portal, it takes over on a set date: the old requests move across, and the portal is switched off.
+
+## Planned first, then built
+
+Before writing any code I looked at what went wrong in <ProjectLink slug="self-engine">Self-Engine</ProjectLink>, among other things across 191 pull requests from six weeks.
+
+| Seen in Self-Engine                                                                           | What Tribe-Engine does about it                                |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 59 % of PRs changed after opening, mostly over missed states such as error cases or midnight  | List the affected states before writing code                   |
+| 13 % of PRs with 30 to 99 lines needed a behaviour fix, against 52 % of those with 100 to 499 | Much smaller tickets                                           |
+| No required check opened the app or ran a migration against a real database                   | Check both automatically whenever a change touches them        |
+| No merged PR had a screenshot                                                                 | Images of the changed pages are attached to the PR as evidence |
+
+Product, technology and the workflow were settled before the build began. Every decision is recorded with its date and reasons in a ticket.
+
+## From idea to merge
+
+AI agents write the code, but every step has a fixed owner.
+
+<Steps>
+  <Step title="Clarify">
+    I work through an idea with a planning agent until no product question is left open. Questions
+    should come up before the build, not in the PR.
+  </Step>
+  <Step title="Spec and tickets">
+    That becomes a spec, cut into small tickets. One ticket is one PR.
+  </Step>
+  <Step title="Build">A fresh agent builds each ticket on the spec's branch.</Step>
+  <Step title="Review">
+    A second agent that did not write the code reviews each ticket, and at the end the whole branch
+    against the spec, with every test and images of the changed pages.
+  </Step>
+  <Step title="Merge">I try the preview and decide. Only I bring anything into `main`.</Step>
+</Steps>
+
+## Who sees what
+
+In the portal, the database enforces the boundaries with row-level security. Tribe-Engine does it differently: the app has no direct access to the database. Every server function reads and changes data only through a permissions layer that always knows who is asking, such as "Max, artist at this studio". Better Auth only says who someone is. What they may do lives in tables of its own.
+
+Clients belong to the artist, because the artists are self-employed. The studio sees only what it needs to hand out requests. Artists can see a request without a chosen artist, without its contact details, and register interest; the studio confirms who gets it.
+
+<Callout title="A rule that holds in any order">
+  "A request never has more than one artist." TanStack Oracles checks rules like this across many
+  sequences of actions, such as accepting, passing on and handing back. Each of these rules also has
+  an ordinary test.
+</Callout>
+
+## How it is tested
+
+- **Server functions against a real database.** Each test asks as a specific person, in a studio of its own for every run. That covers permissions, rules and SQL.
+- **One database per working branch.** Each agent works with its own database in its own worktree, so parallel work does not collide.
+- **Click paths in the browser.** Playwright with a local mail server checks the most important paths, from the request to the e-mail.
+- **Look, don't guess.** One command sets up a studio and captures the key pages at iPad size, as evidence on the PR.
+
+## Where it stands
+
+Built so far: requests through a link, with images; the list of requests; accepting, declining, handing back and passing on; the studio handing out requests; and e-mails to the client with the artist's own templates and notes. Next come projects with sessions, price and deposit. After that, the pilot at the studio.

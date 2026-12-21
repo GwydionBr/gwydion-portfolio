@@ -1,8 +1,8 @@
-{/* ENTWURF von Claude aus dem tattoo-sites-Repo und den Live-Websites (November 2026). Gwydion prüft ihn. */}
+{/* ENTWURF von Claude aus dem tattoo-sites-Repo und den Live-Websites (November 2026, ergänzt im Dezember 2026). Gwydion prüft ihn. */}
 
 ## Was es ist
 
-Endstation Tattoo ist ein Studio in Ottobeuren mit drei Künstlern. Ich habe die Website des Studios neu gebaut und dazu die eigene Website eines seiner Künstler, Guajaala. Zwei weitere Künstler-Websites sind in Arbeit.
+Endstation Tattoo ist ein Studio in Ottobeuren mit drei Künstlern. Ich habe die Website des Studios neu gebaut und dazu die eigene Website eines seiner Künstler, [Guajaala](https://www.guajaala.com). Zwei weitere Künstler-Websites sind in Arbeit.
 
 <ScreenshotGallery views={['guajaala-start']} />
 
@@ -15,7 +15,15 @@ Jede Website gehört jemand anderem und sieht anders aus. Alle haben dasselbe Fo
 - **Galerie nach Künstler.** Die Studio-Website zeigt alle Arbeiten oder nur die eines Künstlers, jeweils mit Porträt, Stil und Instagram.
 - **Geführtes Formular.** Vier Schritte: Idee, Details, Zeitraum, Kontakt. Mindestens ein Referenzbild oder ein Link ist Pflicht. Dasselbe Zod-Schema prüft die Antworten im Browser und auf dem Server.
 - **Hell und Dunkel.** Jede Website hat beide Farbschemata in ihren eigenen Farben.
-- **Für das Handy gebaut.** Dort bleibt der Weg zur Terminanfrage als schwebende Leiste immer erreichbar.
+- **Für das Handy gebaut.** Dort bleibt der Weg zur Terminanfrage als schwebende Leiste immer erreichbar. Tippflächen sind mindestens 44 px groß, Schriften mindestens 12 px.
+- **Gefunden werden.** Strukturierte Daten für das Studio, eine Sitemap mit Änderungsdatum und IndexNow, damit Suchmaschinen neue Seiten schnell erfahren.
+
+<Callout title="Entschieden: Reservieren statt Online-Kasse">
+  Studio und Künstler wollen Merch, Prints und Gutscheine über die Websites verkaufen, ohne dass das
+  Studio zum Online-Händler wird. Der Shop hat deshalb Artikelseiten mit Bestand und eine
+  Reservierungsliste, aber keine Kasse: Bezahlt wird vor Ort. Reservierungen landen im Portal und
+  folgen dort denselben Regeln wie Terminanfragen. Der Shop ist gebaut, aber noch nicht online.
+</Callout>
 
 <ScreenshotGallery
   views={[

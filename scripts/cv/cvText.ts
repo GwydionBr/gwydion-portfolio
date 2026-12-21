@@ -22,8 +22,8 @@ export const cvText = {
     de: ['Vor Ort, hybrid oder remote', 'Ab sofort verfügbar'],
   },
   intro: {
-    en: 'Self-taught full-stack developer focused on React and TypeScript. I take products from the data model to the deployed app on my own: web, mobile and desktop, offline-capable. Freelancing since 2024; since December 2025 I have been building my own product, Self-Engine.',
-    de: 'Autodidaktischer Full-Stack-Entwickler mit Schwerpunkt React und TypeScript. Ich bringe Produkte allein vom Datenmodell bis zur ausgelieferten App: Web, Mobil und Desktop, offline-fähig. Seit 2024 arbeite ich freiberuflich, seit Dezember 2025 baue ich mein eigenes Produkt Self-Engine.',
+    en: 'Self-taught full-stack developer focused on React and TypeScript. I take products from the data model to the deployed app on my own: web, mobile and desktop, offline-capable. Freelancing since 2024, building my own products since December 2025.',
+    de: 'Autodidaktischer Full-Stack-Entwickler mit Schwerpunkt React und TypeScript. Ich bringe Produkte allein vom Datenmodell bis zur ausgelieferten App: Web, Mobil und Desktop, offline-fähig. Seit 2024 freiberuflich, seit Dezember 2025 mit eigenen Produkten.',
   },
   sections: {
     contact: { en: 'Contact', de: 'Kontakt' },
@@ -42,11 +42,19 @@ export const cvText = {
    * work, as a single line.
    */
   experience: {
+    'Tribe-Engine': {
+      highlights: [
+        {
+          en: 'Request handling for tattoo studios, piloted with a real studio: TanStack Start, Postgres and Better Auth, with access rules in one server layer.',
+          de: 'Anfragen-Verwaltung für Tattoo-Studios, im Pilot mit einem echten Studio: TanStack Start, Postgres, Better Auth, Rechte im Server.',
+        },
+      ],
+    },
     'Self-Engine': {
       highlights: [
         {
           en: 'Offline-first productivity platform for the self-employed: time tracking, tasks, calendar, finances and habits, synced across web, macOS and iOS.',
-          de: 'Offline-first-Produktivitätsplattform für Selbstständige: Zeiterfassung, Aufgaben, Kalender, Finanzen und Gewohnheiten, synchron über Web, macOS und iOS.',
+          de: 'Offline-first-Plattform für Selbstständige: Zeiterfassung, Aufgaben, Kalender, Finanzen, Gewohnheiten, synchron über Web, macOS und iOS.',
         },
         {
           en: 'One monorepo, three apps: TanStack Start (web), Expo / React Native (iOS) and Electron (macOS) on a shared domain layer.',
@@ -54,23 +62,19 @@ export const cvText = {
         },
         {
           en: 'Built-in AI assistant with typed capabilities across all modules, plus an MCP server through which external AI agents work with the app’s data.',
-          de: 'Eingebauter KI-Assistent mit typisierten Capabilities über alle Module, dazu ein MCP-Server, über den externe KI-Agenten mit den Daten der App arbeiten.',
+          de: 'Eingebauter KI-Assistent mit typisierten Capabilities, dazu ein MCP-Server, über den externe KI-Agenten mit den Daten arbeiten.',
         },
       ],
     },
     'Self-employed': {
       highlights: [
         {
-          en: '<b>DataAnnotation:</b> evaluated and corrected AI-generated code for model training.',
+          en: '<b>DataAnnotation:</b> evaluated and corrected AI-generated code.',
           de: '<b>DataAnnotation:</b> KI-Code für das Modelltraining bewertet und korrigiert.',
         },
         {
           en: '<b>Tattoo Booking Portal:</b> websites for a tattoo studio and its artists, with a portal where the artists handle every booking request.',
           de: '<b>Tattoo Booking Portal:</b> Websites für ein Tattoo-Studio und seine Künstler, mit einem Portal, in dem die Künstler alle Terminanfragen bearbeiten.',
-        },
-        {
-          en: 'One monorepo: each site with its own Sanity CMS and deployment, the portal on Supabase with a separate access area per artist.',
-          de: 'Ein Monorepo: jede Website mit eigenem Sanity-CMS und Deployment, das Portal auf Supabase mit getrenntem Zugriffsbereich je Künstler.',
         },
       ],
     },
@@ -81,7 +85,7 @@ export const cvText = {
       period: '2026',
       text: {
         en: 'Bilingual portfolio with TanStack Start, Mantine and MDX.',
-        de: 'Zweisprachiges Portfolio mit TanStack Start, Mantine und MDX.',
+        de: 'Zweisprachiges Portfolio, TanStack Start, Mantine, MDX.',
       },
     },
     {

@@ -7,6 +7,18 @@ import type { CareerEntrySource } from '../schema'
 export const careerEntries: CareerEntrySource[] = [
   {
     kind: 'job',
+    start: '2026-12',
+    end: null,
+    title: { en: 'Founder & sole developer', de: 'Gründer & alleiniger Entwickler' },
+    organisation: 'Tribe-Engine',
+    project: 'tribe-engine',
+    summary: {
+      en: 'A product for tattoo studios, piloted with a real studio: product, planning, build and operations.',
+      de: 'Ein Produkt für Tattoo-Studios, im Pilot mit einem echten Studio: Produkt, Planung, Entwicklung und Betrieb.',
+    },
+  },
+  {
+    kind: 'job',
     start: '2025-12',
     end: null,
     title: { en: 'Founder & sole developer', de: 'Gründer & alleiniger Entwickler' },

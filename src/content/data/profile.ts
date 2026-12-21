@@ -6,8 +6,8 @@ export const profile: ProfileSource = {
   role: { en: 'Full-stack developer', de: 'Full-Stack-Entwickler' },
   location: { en: 'Schwangau, Germany', de: 'Schwangau, Deutschland' },
   pitch: {
-    en: 'I build complete products on my own, including the data model, sync, interface and operations. My current one is Self-Engine, an offline-first productivity platform for web, macOS and iOS.',
-    de: 'Ich baue komplette Produkte allein, mit Datenmodell, Sync, Oberfläche und Betrieb. Mein aktuelles ist Self-Engine, eine Offline-first-Produktivitätsplattform für Web, macOS und iOS.',
+    en: 'I build complete products on my own, including the data model, sync, interface and operations. Right now that is Tribe-Engine, a product for tattoo studios, piloted with a real studio. Before it came Self-Engine, an offline-first productivity platform for web, macOS and iOS, now in a private beta.',
+    de: 'Ich baue komplette Produkte allein, mit Datenmodell, Sync, Oberfläche und Betrieb. Gerade ist das Tribe-Engine, ein Produkt für Tattoo-Studios, im Pilot mit einem echten Studio. Davor entstand Self-Engine, eine Offline-first-Produktivitätsplattform für Web, macOS und iOS, heute in einer privaten Beta.',
   },
   availability: {
     headline: { en: 'Open to full-time roles', de: 'Offen für Festanstellungen' },
@@ -20,8 +20,8 @@ export const profile: ProfileSource = {
     {
       label: { en: 'Building', de: 'Bauen' },
       text: {
-        en: 'Self-Engine and the websites and booking portal of a tattoo studio.',
-        de: 'Self-Engine und die Websites und das Anfragen-Portal eines Tattoo-Studios.',
+        en: 'Tribe-Engine, and the websites of a tattoo studio and its artists.',
+        de: 'Tribe-Engine, dazu die Websites eines Tattoo-Studios und seiner Artists.',
       },
     },
     {
