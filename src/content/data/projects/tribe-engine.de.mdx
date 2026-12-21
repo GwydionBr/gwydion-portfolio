@@ -1,0 +1,65 @@
+{/* ENTWURF von Claude aus dem Tribe-Engine-Repo (Dezember 2026). Gwydion prüft ihn. Das Studio wird hier wie auf der Landing Page nicht genannt. Zahlen am 2026-12-21 gegen das Repo geprüft. */}
+
+## Die Idee
+
+Für das <ProjectLink slug="tattoo-booking-portal">Anfragen-Portal</ProjectLink> eines Tattoo-Studios habe ich gesehen, wie verstreut die Arbeit eines Artists ist. Die Anfragen liegen im Portal, der Kontakt mit der Kundin läuft über Mail und Instagram, und Termine, Anzahlungen und Plätze stehen woanders. Kein System begleitet eine Anfrage bis zur letzten Sitzung.
+
+Tribe-Engine soll das werden, zuerst für Tattoo-Studios. Gebaut wird es gemeinsam mit diesem Studio als Pilot. Sobald es mehr kann als das Portal, wird an einem Stichtag umgestellt: Die alten Anfragen werden übernommen, und das Portal geht aus.
+
+## Erst ausarbeiten, dann bauen
+
+Vor der ersten Zeile Code habe ich ausgewertet, was bei <ProjectLink slug="self-engine">Self-Engine</ProjectLink> schiefging, unter anderem anhand von 191 Pull Requests aus sechs Wochen.
+
+| Beobachtet in Self-Engine                                                                                             | Folge für Tribe-Engine                                      |
+| --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| 59 % der PRs wurden nach dem Öffnen noch geändert, meist wegen übersehener Zustände wie Fehlerfällen oder Mitternacht | Betroffene Zustände vor dem Programmieren auflisten         |
+| PRs mit 30 bis 99 Zeilen brauchten zu 13 % eine Korrektur am Verhalten, PRs mit 100 bis 499 Zeilen zu 52 %            | Deutlich kleinere Tickets                                   |
+| Keine Pflichtprüfung öffnete die App oder spielte eine Migration auf einer echten Datenbank ein                       | Beides automatisch prüfen, sobald eine Änderung es betrifft |
+| Kein gemergter PR enthielt einen Screenshot                                                                           | Bilder der geänderten Seiten hängen als Beleg am PR         |
+
+Produkt, Technik und der Ablauf standen fest, bevor gebaut wurde. Jede Entscheidung steht mit Datum und Begründung in einem Ticket.
+
+## Von der Idee bis zum Merge
+
+KI-Agenten schreiben den Code, aber jeder Schritt hat eine feste Rolle.
+
+<Steps>
+  <Step title="Klären">
+    Ich kläre eine Idee mit einem Planungs-Agenten, bis keine Produktfrage mehr offen ist. Fragen
+    sollen vor dem Bauen auftauchen, nicht erst im PR.
+  </Step>
+  <Step title="Spec und Tickets">
+    Daraus entsteht ein Spec, geschnitten in kleine Tickets. Ein Ticket ergibt einen PR.
+  </Step>
+  <Step title="Bauen">Je Ticket baut ein frischer Agent auf dem Branch des Specs.</Step>
+  <Step title="Prüfen">
+    Ein zweiter Agent, der den Code nicht geschrieben hat, prüft jedes Ticket und am Ende den ganzen
+    Branch gegen das Spec, mit allen Tests und Bildern der geänderten Seiten.
+  </Step>
+  <Step title="Merge">
+    Ich probiere die Vorschau aus und entscheide. Nur ich bringe etwas nach `main`.
+  </Step>
+</Steps>
+
+## Wer was sehen darf
+
+Im Portal setzt die Datenbank die Grenzen mit Row-Level-Security durch. Tribe-Engine macht es anders: Die App hat keinen eigenen Zugang zur Datenbank. Jede Server-Funktion liest und ändert Daten nur über eine Rechte-Schicht, die immer weiß, wer fragt, etwa „Max, Artist in diesem Studio“. Better Auth sagt nur, wer jemand ist. Was jemand darf, steht in eigenen Tabellen.
+
+Die Kunden gehören dem Artist, weil die Artists selbständig sind. Das Studio sieht nur, was es zum Verteilen der Anfragen braucht. Eine Anfrage ohne Wunsch-Artist können die Artists ohne Kontaktdaten sehen und Interesse melden, das Studio bestätigt, wer sie bekommt.
+
+<Callout title="Regel, die bei jeder Reihenfolge gilt">
+  „Eine Anfrage hat nie mehr als einen Artist.“ Solche Regeln prüft TanStack Oracles über viele
+  Abfolgen von Aktionen, etwa Annehmen, Weitergeben und Zurückgeben. Jede dieser Regeln hat daneben
+  auch einen normalen Test.
+</Callout>
+
+## Wie getestet wird
+
+- **Server-Funktionen gegen eine echte Datenbank.** Jeder Test fragt als bestimmte Person, in einem eigenen Studio für jeden Testlauf. So sind Rechte, Regeln und SQL abgedeckt.
+- **Eine Datenbank je Arbeitszweig.** Jeder Agent arbeitet mit einer eigenen Datenbank in seinem eigenen Worktree, damit parallele Arbeit nicht kollidiert.
+- **Klickwege im Browser.** Playwright mit einem lokalen Mailserver prüft die wichtigsten Wege, von der Anfrage bis zur Mail.
+- **Ansehen statt raten.** Ein Befehl legt ein Studio an und fotografiert die wichtigen Seiten im iPad-Format, für den Beleg am PR.
+
+## Wo es steht
+
+Gebaut sind die Anfrage per Link mit Bildern, die Liste der Anfragen, Annehmen, Ablehnen, Zurückgeben und Weitergeben, das Verteilen durch das Studio sowie Mails an die Kundin mit eigenen Vorlagen und Notizen. Als Nächstes kommen Projekte mit Sitzungen, Preis und Anzahlung. Danach folgt der Pilot im Studio.

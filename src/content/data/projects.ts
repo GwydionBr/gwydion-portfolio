@@ -24,7 +24,10 @@ export const projects: ProjectSource[] = [
       en: 'Sole developer: design, build, operations',
       de: 'Alleinentwickler: Design, Entwicklung, Betrieb',
     },
-    status: { label: { en: 'Live', de: 'Live' }, live: true },
+    status: {
+      label: { en: 'Private beta, on hold', de: 'Private Beta, pausiert' },
+      live: false,
+    },
     links: { live: 'https://self-engine.com' },
     stack: [
       'TypeScript',
@@ -37,14 +40,14 @@ export const projects: ProjectSource[] = [
       'Postgres',
       'Clerk',
     ],
-    // Checked against the (private) Self-Engine repo on 2026-11-30; maintained by hand.
+    // Checked against the (private) Self-Engine repo on 2026-12-21; maintained by hand.
     stats: [
       {
-        value: 2200,
+        value: 2300,
         precision: 'at-least',
         label: { en: 'commits', de: 'Commits' },
       },
-      { value: 90, label: { en: 'releases', de: 'Releases' } },
+      { value: 99, label: { en: 'releases', de: 'Releases' } },
     ],
     featured: true,
     order: 1,
@@ -98,12 +101,12 @@ export const projects: ProjectSource[] = [
     status: { label: { en: 'Live', de: 'Live' }, live: true },
     links: {},
     stack: ['TanStack Start', 'Supabase', 'Postgres', 'Mantine', 'Vercel'],
-    // Checked against the tattoo-sites repo on 2026-11-27; maintained by hand.
+    // Checked against the tattoo-sites repo on 2026-12-21; maintained by hand.
     stats: [
-      { value: 37, label: { en: 'database migrations', de: 'Datenbank-Migrationen' } },
-      { value: 30, label: { en: 'SQL test files', de: 'SQL-Testdateien' } },
+      { value: 49, label: { en: 'database migrations', de: 'Datenbank-Migrationen' } },
+      { value: 43, label: { en: 'SQL test files', de: 'SQL-Testdateien' } },
       {
-        value: 9,
+        value: 11,
         label: { en: 'architecture decisions (ADRs)', de: 'Architektur-Entscheidungen (ADRs)' },
       },
     ],
@@ -114,10 +117,53 @@ export const projects: ProjectSource[] = [
     cover: 'postfach',
   },
   {
+    slug: 'tribe-engine',
+    title: 'Tribe-Engine',
+    kind: 'own-product',
+    period: { start: '2026-12', end: null },
+    summary: {
+      en: 'A product for tattoo studios and their artists: every request, from the first message to the appointment, in one place. It grows out of the Tattoo Booking Portal.',
+      de: 'Ein Produkt für Tattoo-Studios und ihre Artists: jede Anfrage von der ersten Nachricht bis zum Termin an einem Ort. Es wächst aus dem Tattoo Booking Portal.',
+    },
+    keyPoints: [
+      { en: 'Pilot with a real studio', de: 'Pilot mit einem echten Studio' },
+      { en: 'Access rules in one server layer', de: 'Zugriffsregeln in einer Server-Schicht' },
+      { en: 'Planned first, then built', de: 'Erst ausgearbeitet, dann gebaut' },
+    ],
+    role: {
+      en: 'Founder and sole developer: product, design, build',
+      de: 'Gründer und alleiniger Entwickler: Produkt, Design, Entwicklung',
+    },
+    status: { label: { en: 'In development', de: 'In Entwicklung' }, live: false },
+    links: {},
+    stack: [
+      'TypeScript',
+      'TanStack Start',
+      'TanStack DB',
+      'Mantine',
+      'Postgres',
+      'Neon',
+      'Drizzle',
+      'Better Auth',
+      'Vercel',
+    ],
+    // Checked against the (private) Tribe-Engine repo on 2026-12-21; maintained by hand.
+    stats: [
+      {
+        value: 250,
+        precision: 'at-least',
+        label: { en: 'merged pull requests', de: 'gemergte Pull Requests' },
+      },
+    ],
+    featured: false,
+    order: 4,
+    accent: '#1f5536',
+  },
+  {
     slug: 'gwydion-dev',
     title: 'gwydion.dev',
     kind: 'open-source',
-    period: { start: '2026', end: '2026' },
+    period: { start: '2026', end: null },
     summary: {
       en: 'This site: a bilingual, server-rendered portfolio built like an app.',
       de: 'Diese Website: ein zweisprachiges, serverseitig gerendertes Portfolio im Stil einer App.',
@@ -138,7 +184,7 @@ export const projects: ProjectSource[] = [
     },
     stack: ['TanStack Start', 'Mantine', 'Lingui', 'MDX'],
     featured: false,
-    order: 4,
+    order: 5,
     accent: '#3b4a7a',
   },
 ]

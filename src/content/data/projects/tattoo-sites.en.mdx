@@ -1,8 +1,8 @@
-{/* DRAFT by Claude from the tattoo-sites repo and the live websites (November 2026). Gwydion reviews it. */}
+{/* DRAFT by Claude from the tattoo-sites repo and the live websites (November 2026, extended in December 2026). Gwydion reviews it. */}
 
 ## What it is
 
-Endstation Tattoo is a studio in Ottobeuren, Germany, with three artists. I rebuilt the studio's website and built the personal website of one of its artists, Guajaala. Two more artist websites are in progress.
+Endstation Tattoo is a studio in Ottobeuren, Germany, with three artists. I rebuilt the studio's website and built the personal website of one of its artists, [Guajaala](https://www.guajaala.com). Two more artist websites are in progress.
 
 <ScreenshotGallery views={['guajaala-start']} />
 
@@ -15,7 +15,15 @@ Each website belongs to someone else and looks different. All of them have the s
 - **Gallery by artist.** The studio website shows all work or one artist's, each with portrait, style and Instagram.
 - **Guided form.** Four steps: idea, details, time frame, contact. At least one reference image or a link is required. The same Zod schema checks the answers in the browser and on the server.
 - **Light and dark.** Each website has both colour schemes in its own colours.
-- **Built for phones.** There the way to the booking request stays within reach as a floating bar.
+- **Built for phones.** There the way to the booking request stays within reach as a floating bar. Tap targets are at least 44 px, text at least 12 px.
+- **Easy to find.** Structured data for the studio, a sitemap with change dates and IndexNow, so search engines learn about new pages quickly.
+
+<Callout title="Decided: reservations instead of an online checkout">
+  The studio and its artists want to sell merch, prints and vouchers through the websites without
+  the studio becoming an online retailer. So the shop has product pages with stock and a reservation
+  list, but no checkout: people pay on site. Reservations land in the portal and follow the same
+  rules there as booking requests. The shop is built but not online yet.
+</Callout>
 
 <ScreenshotGallery
   views={[
