@@ -128,3 +128,13 @@ This repo is prepared for Vercel Git deployments following the current TanStack 
 Local development does not use Vercel env vars; `bun run dev` reads Infisical `dev` directly.
 
 Vercel should detect the project from Git. If needed, set the build command to `bun run build`.
+
+## Browser smoke tests
+
+After installing dependencies, run `bunx playwright install --only-shell chromium` once.
+Run `bun run test:browser` to build the site and test it on 127.0.0.1:4198.
+Playwright owns the production server lifecycle and browser contexts, so its runner
+uses `playwright.config.ts` separately from Vite. GitHub Actions runs the same
+command on pull requests without deployment credentials. The local server lacks
+Vercel's Umami rewrite, so the suite stubs only the tracker script. It does not
+submit the contact form or verify analytics delivery.
